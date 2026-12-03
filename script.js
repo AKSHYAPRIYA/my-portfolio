@@ -1,8 +1,14 @@
 
-const API = "https://my-portfolio-backend-cmc2.onrender.com/api";
+// ==========================================
+// PORTFOLIO - STATIC JAVASCRIPT
+// No Backend API Required
+// ==========================================
 
+// Current Year
 document.getElementById("year").textContent = new Date().getFullYear();
 
+
+// Mobile Navigation
 function toggleMenu() {
     document.querySelector(".nav-links").classList.toggle("show");
 }
@@ -13,39 +19,23 @@ document.querySelectorAll(".nav-links a").forEach(link => {
     });
 });
 
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
-}
 
-function safeLink(url) {
-    if (!url) return "";
-    try {
-        const parsed = new URL(url);
-        if (!["http:", "https:"].includes(parsed.protocol)) return "";
-        return parsed.href;
-    } catch {
-        return "";
-    }
-}
-
-function createCard(title, details, links = []) {
+// Create Portfolio Card
+function createCard(title, details = [], links = []) {
     return `
         <div class="info-card">
-            <h3>${escapeHTML(title)}</h3>
+            <h3>${title}</h3>
+
             ${details.filter(Boolean).map(item =>
-                `<p>${escapeHTML(item)}</p>`
+                `<p>${item}</p>`
             ).join("")}
+
             <div class="card-links">
-                ${links.filter(link => safeLink(link.url)).map(link =>
-                    `<a href="${escapeHTML(safeLink(link.url))}"
-                        target="_blank" rel="noopener noreferrer">
-                        ${escapeHTML(link.label)}
+                ${links.map(link =>
+                    `<a href="${link.url}"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        ${link.label}
                     </a>`
                 ).join(" ")}
             </div>
@@ -53,106 +43,121 @@ function createCard(title, details, links = []) {
     `;
 }
 
-async function loadSection(endpoint, elementId, renderItem, emptyText) {
-    const container = document.getElementById(elementId);
 
-    try {
-        const response = await fetch(`${API}/${endpoint}`);
-        if (!response.ok) throw new Error("API request failed");
+// ==========================================
+// SKILLS
+// ==========================================
 
-        const items = await response.json();
+const skills = [
+    ["Python", "Programming"],
+    ["Java", "Programming"],
+    ["HTML", "Web Development"],
+    ["CSS", "Web Development"],
+    ["JavaScript", "Web Development"],
+    ["MySQL", "Database"],
+    ["SQLite", "Database"],
+    ["Flask", "Backend Development"],
+    ["Cloud Computing", "Cloud Technology"],
+    ["Machine Learning", "Artificial Intelligence"],
+    ["Agentic AI", "Artificial Intelligence"],
+    ["Git", "Version Control"],
+    ["GitHub", "Version Control"],
+    ["VS Code", "Development Tool"]
+];
 
-        container.innerHTML = items.length
-            ? items.map(renderItem).join("")
-            : `<p>${emptyText}</p>`;
+document.getElementById("skills-list").innerHTML =
+    skills.map(skill =>
+        createCard(skill[0], [skill[1]])
+    ).join("");
 
-    } catch (error) {
-        console.error(endpoint, error);
-        container.innerHTML =
-            `<p>Unable to load data. Please check the backend.</p>`;
+
+// ==========================================
+// EDUCATION
+// ==========================================
+
+const education = [
+    {
+        degree: "Master of Computer Applications (MCA)",
+        institution: "Pondicherry University - Karaikal Campus",
+        year: "2027 (Expected)"
+    },
+    {
+        degree: "B.Sc. Computer Science",
+        institution: "Avvaiyar Government College for Women, Karaikal",
+        year: "2025"
     }
-}
+];
 
-// Skills
-loadSection("skills", "skills-list", item =>
-    createCard(item.name, [item.category]),
-    "Skills will be added soon."
-);
+document.getElementById("education-list").innerHTML =
+    education.map(item =>
+        createCard(item.degree, [
+            item.institution,
+            item.year
+        ])
+    ).join("");
 
-// Education
-loadSection("education", "education-list", item =>
-    createCard(item.degree, [
-        item.institution,
-        item.year,
-        item.description
-    ]),
-    "Education details will be added soon."
-);
 
-// Projects
-loadSection("projects", "projects-list", item =>
-    createCard(item.title, [
-        item.description,
-        item.technologies ? "Technologies: " + item.technologies : ""
-    ], [
-        { label: "GitHub", url: item.github_link },
-        { label: "Live Demo", url: item.live_link }
-    ]),
-    "Projects will be added soon."
-);
+// ==========================================
+// PROJECTS
+// ==========================================
 
-// Certifications
-loadSection("certifications", "certifications-list", item =>
-    createCard(item.name, [
-        item.organization,
-        item.year
-    ], [
-        { label: "View Certificate", url: item.certificate_link }
-    ]),
-    "Certifications will be added soon."
-);
-
-// Experience
-loadSection("experience", "experience-list", item =>
-    createCard(item.role, [
-        item.company,
-        item.duration,
-        item.description
-    ]),
-    "Experience details will be added soon."
-);
-
-// Contact form
-document.getElementById("contact-form").addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const status = document.getElementById("contact-status");
-    const formData = new FormData(this);
-
-    const message = {
-        name: formData.get("name"),
-        email: formData.get("email"),
-        subject: formData.get("subject"),
-        message: formData.get("message")
-    };
-
-    status.textContent = "Sending message...";
-
-    try {
-        const response = await fetch(`${API}/contact`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(message)
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) throw new Error(result.message);
-
-        status.textContent = "Message sent successfully!";
-        this.reset();
-
-    } catch (error) {
-        status.textContent = error.message || "Unable to send message.";
+const projects = [
+    {
+        title: "CloudNest",
+        description: "A Cloud-Based Productivity Platform with Agentic AI. A centralized cloud workspace that brings multiple productivity tools together and uses Agentic AI to perform user-requested tasks.",
+        technologies: "Python, Flask, SQLite, AI, Cloud Computing"
+    },
+    {
+        title: "Customer Churn Prediction",
+        description: "A Machine Learning project focused on analysing customer data and predicting customers who may stop using a service.",
+        technologies: "Python, Machine Learning"
     }
-});
+];
+
+document.getElementById("projects-list").innerHTML =
+    projects.map(item =>
+        createCard(item.title, [
+            item.description,
+            "Technologies: " + item.technologies
+        ])
+    ).join("");
+
+
+// ==========================================
+// CERTIFICATIONS
+// ==========================================
+
+const certifications = [
+    "JavaScript Fundamentals",
+    "Crash Course in Artificial Intelligence",
+    "Ethical Hacker",
+    "Introduction to Cybersecurity",
+    "Networking Basics",
+    "Introduction to Cybersecurity Awareness",
+    "Introduction to Image Generation with Google Cloud"
+];
+
+document.getElementById("certifications-list").innerHTML =
+    certifications.map(item =>
+        createCard(item, ["Professional Certification"])
+    ).join("");
+
+
+// ==========================================
+// EXPERIENCE
+// ==========================================
+
+// Hide Experience section because no experience
+// details are currently being displayed.
+
+document.getElementById("experience")?.remove();
+
+
+// ==========================================
+// CONTACT
+// ==========================================
+
+// Contact is handled directly through HTML mailto:
+// and tel: links. No form or backend required.
+
+console.log("Portfolio loaded successfully!");

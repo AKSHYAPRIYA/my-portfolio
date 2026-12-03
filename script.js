@@ -1,5 +1,5 @@
 
-const API = "http://127.0.0.1:5000/api";
+const API = "https://my-portfolio-backend-cmc2.onrender.com/api";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 

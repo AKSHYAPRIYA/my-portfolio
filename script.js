@@ -123,23 +123,70 @@ document.getElementById("projects-list").innerHTML =
     ).join("");
 
 
+
 // ==========================================
 // CERTIFICATIONS
 // ==========================================
 
 const certifications = [
-    "JavaScript Fundamentals",
-    "Crash Course in Artificial Intelligence",
-    "Ethical Hacker",
-    "Introduction to Cybersecurity",
-    "Networking Basics",
-    "Introduction to Cybersecurity Awareness",
-    "Introduction to Image Generation with Google Cloud"
+    {
+        name: "JavaScript Fundamentals",
+        organization: "GreatStack",
+        year: "2026"
+    },
+    {
+        name: "Crash Course in Artificial Intelligence",
+        organization: "Great Learning Academy",
+        year: "2024"
+    },
+    {
+        name: "Ethical Hacker",
+        organization: "Cisco Networking Academy",
+        year: "2026"
+    },
+    {
+        name: "Introduction to Cybersecurity",
+        organization: "Cisco Networking Academy",
+        year: "2026"
+    },
+    {
+        name: "Networking Basics",
+        organization: "Cisco Networking Academy",
+        year: "2026"
+    },
+    {
+        name: "Introduction to Cybersecurity Awareness",
+        organization: "HP LIFE",
+        year: "2026"
+    },
+    {
+        name: "Introduction to Image Generation with Google Cloud",
+        organization: "Udacity (in collaboration with Google Cloud)",
+        year: "2026"
+    },
+    {
+        name: "Typewriting English - Senior Grade (45 WPM, First Class)",
+        organization: "Government of Tamil Nadu",
+        year: "2023"
+    },
+    {
+        name: "Typewriting Tamil - Senior Grade (45 WPM, First Class)",
+        organization: "Government of Tamil Nadu",
+        year: "2025"
+    },
+    {
+        name: "Computer Office Automation (COA)",
+        organization: "Government of Tamil Nadu",
+        year: "2025"
+    }
 ];
 
 document.getElementById("certifications-list").innerHTML =
     certifications.map(item =>
-        createCard(item, ["Professional Certification"])
+        createCard(item.name, [
+            item.organization,
+            item.year
+        ])
     ).join("");
 
 
